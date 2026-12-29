@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <!-- OpenAI Pixel -->
   <script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"K32DZ3mSaNj1eGHNJdnDZa",debug:true});</script>
+  <script src="assets/js/sarahy-tracking.js" defer></script>
   <title>Casa de Banquetes Sarahy Medellín — Experiencias de Lujo para Bodas, Quinces & Eventos</title>
   <meta name="description" content="Casa de banquetes de lujo en Medellín y Valle de Aburrá. Paquetes todo incluido para bodas de ensueño, quinceañeras élite y eventos campestres. Sedes coloniales exclusivas, gastronomía gourmet y cotizador en línea en tiempo real.">
   <link rel="canonical" href="https://www.casadebanquetessarahy.com/">
@@ -1283,6 +1284,12 @@
       const time = document.getElementById('v-time').value;
 
       triggerConfetti();
+
+      if (typeof window.trackSarahyAppointment === 'function') {
+        window.trackSarahyAppointment();
+      } else if (typeof window.oaiq === 'function') {
+        window.oaiq("measure", "appointment_scheduled", { type: "customer_action" });
+      }
 
       const message = encodeURIComponent(
         `Hola Banquetes Sarahy, soy ${name}. Deseo confirmar una visita comercial de 30 minutos en Prado Colonial para mi ${eventType} el día ${date} a las ${time}. Mi teléfono es ${phone}.`
